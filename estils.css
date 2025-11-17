@@ -1,0 +1,162 @@
+@import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Glory:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Bungee+Inline&family=Glory:ital,wght@0,100..800;1,100..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Gemstones&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Bungee+Inline&family=Glory:ital,wght@0,100..800;1,100..800&family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik+Gemstones&display=swap');
+
+/* PALETES */
+:root{
+    --c1:#aae4ff; 
+    --c2:#b7feff;
+}
+
+body:has(#paleta:checked) {
+    --c1: #ffae00;
+    --c2: #ff0000;
+}
+
+/* BASE */
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    background: #0b0b0b;
+    font:600 clamp(24px,8vw,120px)/.9 "Glory", sans-serif;;
+}
+
+/* POSTER */
+.poster {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: white;
+    background:
+        radial-gradient(1200px 1200px at 50% 50%, var(--c1), transparent 60%),
+        radial-gradient(1600px 1600px at 50% 50%, var(--c2), #0b0b0b 70%);
+    animation: breathe 6s ease-in-out infinite alternate;
+    transform-origin:center;
+    transition: background 0.8s ease; /* TRANSICIÓ SUAU */
+}
+
+/* Animació respiració */
+@keyframes breathe {
+    0% { 
+        filter: brightness(0.9) saturate(0.9); transform: scale(1); 
+    }
+    50% { 
+        filter: brightness(1.2) saturate(1.2); transform: scale(1.02); 
+    }
+    100% { 
+        filter: brightness(0.9) saturate(0.9); transform: scale(1); 
+    }
+}
+
+/* TITOLS */
+h1 {
+    margin: 0;
+    text-align: center;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+}
+
+/* Contenidor general dels títols */
+.titulo {
+    position: absolute;
+    transition: opacity 0.6s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Títol en mode calma */
+.titulo.tranquilo {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: clamp(24px, 8vw, 120px);
+    letter-spacing: -0.02em;
+    color: #4c6874cc;
+    opacity: 1;
+}
+
+/* Títol intens */
+.titulo.intenso {
+    font-family: "Bungee Inline", sans-serif;
+    font-weight: 400;
+    font-size: clamp(32px, 10vw, 140px);
+    letter-spacing: -0.04em;
+    color: #701717cc;
+}
+
+/* Quan s'activa la paleta intensa */
+body:has(#paleta:checked) .titulo.tranquilo {
+    opacity: 0;
+}
+
+body:has(#paleta:checked) .titulo.intenso {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* UI SWITCH */
+.ui {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    color: #ffffff;
+    font: 500 14px/1.2 system-ui;
+}
+
+.ui input {
+    appearance: none;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: #a2ccff;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+}
+
+.ui input::after {
+    content: "";
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffffff, #d0d0d0);
+    transition: left .3s ease;
+}
+
+.ui input:checked {
+    background: #ffae00;
+}
+
+.ui input:checked::after {
+    left: 21px;
+}
+
+.ui span {
+    margin-left: 8px;
+    opacity: .9;
+}
+
+/* Llambs */
+.poster::before,
+.poster::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, #fff 0%, #ff0 50%, #fff 100%);
+    opacity: 0;
+    pointer-events: none;
+}
